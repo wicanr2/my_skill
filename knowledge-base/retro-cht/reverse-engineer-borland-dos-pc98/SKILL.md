@@ -13,15 +13,12 @@ testing, and tool execution inside a bounded Docker container.
 
 - Read [references/borland-debug-and-overlay-notes.md](references/borland-debug-and-overlay-notes.md)
   for the compact workflow, legacy record layouts, and validation checks.
-- Search `references/borland-open-architecture.txt` for exact structures. Useful search
-  terms include `debug_header`, `symbol_record`, `module_record`, `Names Table`, and
-  `pascal overlay`.
-- Consult `references/Turbo_Pascal_7_Programmers_Reference_1992.pdf` when compiler,
-  overlay manager, calling convention, or runtime-library behavior matters.
-- Keep `references/BC4BOA.ZIP` as the pristine archive. Do not execute its bundled DOS
-  utilities; use the extracted text reference instead.
-- Read [references/SOURCES.md](references/SOURCES.md) before redistributing any bundled
-  historical document.
+- The Borland Open Architecture Handbook and the Turbo Pascal 7.0 Programmer's Reference
+  are not redistributed here. [references/SOURCES.md](references/SOURCES.md) lists their
+  download sources and SHA-256. Fetch them into a private research directory, verify the
+  hash, and search the handbook text for `debug_header`, `symbol_record`,
+  `module_record`, `Names Table`, and `pascal overlay`.
+- Do not execute the DOS utilities bundled in the handbook archive.
 
 ## Workflow
 

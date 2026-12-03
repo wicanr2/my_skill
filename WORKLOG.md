@@ -82,3 +82,4 @@
 - 不公開：客戶專屬技能與 domain 文件、Claude 官方同步技能、IDA 官方工具技能、含完整函式 bytes 的 Turbo Pascal registry。
 - 私有規則檔、私有筆記與記憶的引用改成可獨立閱讀的文字。
 - README 改成索引，不再逐項列觸發語句。
+- `reverse-engineer-borland-dos-pc98` 移除四份第三方文件（Borland 手冊 ZIP 與文字、Turbo Pascal 7 手冊 PDF），權利歸原出版者。來源網址與 SHA-256 留在該技能的 `references/SOURCES.md`。git 歷史仍含這些檔案。
