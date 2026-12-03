@@ -1,0 +1,7 @@
+interface:
+  display_name: "共同決策核心"
+  short_description: "在重大取捨前建立決策樹並等待使用者確認"
+  default_prompt: "啟動 grilling：先查證事實，提出建議與取捨，每輪詢問一個真正需要我決定的問題。"
+
+policy:
+  allow_implicit_invocation: true

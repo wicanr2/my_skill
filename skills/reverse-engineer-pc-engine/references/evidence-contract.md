@@ -6,7 +6,7 @@
 - `D-xxx`：模擬器、debugger、loader 或工具行為。
 - `P-xxx`：特定 ROM／遊戲／checkpoint 個案。
 
-遊戲個案不能自動升格為平台事實；模擬器 source model 也不能自動升格為 silicon 行為。
+遊戲個案不自動升格為平台事實，模擬器 source model 不自動升格為 silicon 行為。
 
 ## 固定記錄
 
@@ -36,23 +36,21 @@ nonclaim=<本證據不能推出什麼>
 
 ## 非破壞性反組譯顯示
 
-每筆函式、位址或 operand 匯出採同列格式：
+每筆函式、位址或 operand 匯出同列：
 
 ```text
 raw locator | original name/operand | added semantics | confidence | evidence source
 ```
 
-IDA／Ghidra 內可建立導覽別名，但版控索引必須保存原名稱、linear／logical address、MPR、
-file offset 與 raw bytes。匯出工具要自動合併索引，不能依賴操作者記得查另一份筆記。
+IDA／Ghidra 內可建導覽別名，但版控索引保存原名稱、linear／logical address、MPR、file offset 與 raw bytes。匯出工具自動合併索引，不依賴操作者記得查另一份筆記。
 
 ## 勘誤
 
-推翻舊結論時保留舊 ID、原證據與形成原因；追加 erratum，說明新 bytes、版本、writer／consumer
-或正常路徑為何足以否定。搜尋並修正目前狀態表，但不要重寫歷史讓錯誤來源消失。
+推翻舊結論時保留舊 ID、原證據與形成原因，追加 erratum 說明新 bytes、版本、writer／consumer 或正常路徑為何足以否定。搜尋並修正目前狀態表，不重寫歷史讓錯誤來源消失。
 
 ## 交接分類
 
-明確分開：
+分開列：
 
 1. remake implementation required；
 2. original reverse engineering required；
@@ -61,4 +59,4 @@ file offset 與 raw bytes。匯出工具要自動合併索引，不能依賴操�
 5. packaging／release required；
 6. optional modernization。
 
-「原版仍未知」不一定阻塞 remake；若採現代設計補足，必須由產品決策授權並明示非 PCE exact。
+「原版仍未知」不一定阻塞 remake。若採現代設計補足，須由產品決策授權並明示非 PCE exact。

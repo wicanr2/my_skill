@@ -1,12 +1,14 @@
 # Work log
 
-Append chronological work here. Do not rewrite earlier failures or move this history into README.
+Append entries in chronological order. Keep current truth in `CONTEXT.md`, actionable state in
+`WORKLIST.md`, and reverse-engineering evidence in `RESEARCH-LOG.md`.
 
-## [YYYY-MM-DD] [Milestone]
+## YYYY-MM-DD — [short objective]
 
 - Scope:
-- Commands/tools:
-- Evidence produced:
-- Result:
-- Failure/correction:
-- Docker cleanup:
+- Files or artifacts changed:
+- Verification command and result:
+- Failed path or correction:
+- Remaining work and next gate:
+- Commit／push status:
+- Docker processes and temporary artifacts cleaned:

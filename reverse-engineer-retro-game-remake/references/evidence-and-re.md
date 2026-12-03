@@ -1,102 +1,73 @@
-# Evidence and reverse-engineering workflow
+# 證據與逆向工作流程
 
-## Contents
+## 證據階梯
 
-1. Evidence ladder
-2. Binary entry workflow
-3. Address and control-flow checks
-4. Unknown data fields
-5. Dynamic experiments
-6. Research closure
-
-## 1. Evidence ladder
-
-| Level | Acceptable basis | Wording |
+| 等級 | 可接受的依據 | 用詞 |
 |---|---|---|
-| Proven | instruction/data address plus consumer; byte diff; original run | “is”, “verified” |
-| Strong inference | independent schema/value/consumer agreement | “strong inference” |
-| Hypothesis | plausible pattern with one evidence class | “may”, “candidate” |
-| Unknown | contradictory or absent evidence | “unknown” |
+| Proven | 指令／資料位址加 consumer、byte diff、原版實跑 | 「是」「已驗證」 |
+| Strong inference | 獨立的 schema、數值、consumer 互相吻合 | `strong inference` |
+| Hypothesis | 只有一類證據的合理 pattern | 「可能」「候選」 |
+| Unknown | 證據矛盾或缺乏 | `unknown` |
 
-Never promote a claim because an old note says “verified”. Recheck its cited evidence.
+舊筆記寫「verified」不能升級斷言，重驗它引用的證據。
 
-## 2. Binary entry workflow
+## binary 入口流程
 
-1. Hash and parse executable headers. Identify native executable, overlay, bytecode, or loader.
-2. Export strings, functions, disassembly, relocations, and decompiler output.
-3. Anchor subsystem discovery with unique UI strings, magic constants, table bases, interrupts,
-   file names, and save offsets.
-4. Follow both callers and consumers. Record function boundaries and data flow in one research note.
-5. Use a second disassembler or direct byte decoding for high-impact conclusions.
+1. 對 executable 取雜湊並解析 header，判斷是 native executable、overlay、bytecode 或 loader。
+2. 匯出 strings、functions、disassembly、relocations 與反編譯輸出。
+3. 以獨特的 UI 字串、magic constant、表基底、interrupt、檔名與存檔 offset 作為子系統的錨點。
+4. 同時追 caller 與 consumer，把函式邊界與資料流寫進同一份研究筆記。
+5. 高影響結論用第二個反組譯器或直接 byte 解碼交叉驗證。
 
-For MZ real mode, derive rather than assume:
+MZ real mode 用推導，不預設：
 
 ```text
 file_offset = (segment - analysis_load_base) * 16 + offset + header_paragraphs * 16
 ```
 
-Verify the formula using at least three known strings read back from the raw binary.
+用至少三個已知字串從 raw binary 讀回，驗證公式。
 
-## 3. Address and control-flow checks
+## 位址與控制流檢查
 
-Treat decompiler output as untrusted when:
+下列情形不信任反編譯輸出：
 
-- output lines greatly exceed function bytes;
-- unreachable-block warnings are numerous;
-- an indirect jump has no recovered cases;
-- code gaps sit behind a switch;
-- a far-call segment differs by the loader base;
-- a claimed call site cannot be found in raw instructions.
-- a function spans implausibly distant address ranges or a block jumps back into a much earlier
-  function body; Watcom may emit distant tail／cold chunks, while IDA may merge or mis-own them.
+- 輸出行數遠超函式 bytes；
+- unreachable-block 警告很多；
+- indirect jump 沒有還原出 case；
+- switch 後面有 code gap；
+- far-call 的 segment 與 loader base 不同；
+- 宣稱的 call site 在 raw 指令中找不到；
+- 函式跨越不合理的遠距位址範圍，或某 block 跳回更早的函式本體。Watcom 可能把 tail／cold chunk 放得很遠，IDA 也可能合併或誤判歸屬，處理步驟見 `toolchain-and-runtime-fingerprints.md`。
 
-For a suspected distant tail, preserve the raw block address and bytes, then trace every incoming
-and outgoing edge. Compare IDA chunk ownership with the nearest original／external symbol, but do
-not treat either as decisive. Reconstruct memory-operand register provenance before interpreting a
-matching displacement: the same `+offset` in an unrelated structure is not evidence. Automated
-offset scans must remain `candidate` until base＋stride＋index and a player-visible consumer are
-closed; a long-distance jump alone supports at most a strong inference.
+jump-table 的 word 直接解碼。Ghidra 只列 references 不會修復 decompiler p-code，要寫 `JumpTable` override。沒有 16-bit Hex-Rays 時，IDA 仍可能是更強的 code-discovery oracle。
 
-Decode jump-table words directly. In Ghidra, listing references alone do not repair decompiler
-p-code; write a `JumpTable` override. IDA can be a stronger code-discovery oracle even when no
-16-bit Hex-Rays decompiler is available.
+自動 offset 掃描在 base＋stride＋index 與玩家可見 consumer 閉合前維持 `candidate`。相同的 `+offset` 出現在無關結構不是證據，先重建 memory operand 的暫存器來源。
 
-## 4. Unknown data fields
+## 未知資料欄位
 
-For each record:
+逐 record：
 
-1. Preserve raw fields before naming them.
-2. Dump all values and distributions.
-3. Compare same-name or same-sprite records across tables.
-4. Trace loader writes into runtime structures.
-5. Trace every meaningful consumer: formula, branch, display string, save write.
-6. Rename only after evidence is stable; update parser, tests, docs, and runtime wiring together.
+1. 命名前先保留 raw 欄位。
+2. dump 全部值與分布。
+3. 比較跨表同名或同 sprite 的 records。
+4. 追 loader 寫入 runtime 結構的位置。
+5. 追每個有意義的 consumer：公式、分支、顯示字串、存檔寫入。
+6. 證據穩定後才改名，parser、測試、文件與 runtime 接線一併更新。
 
-A resolved field that is never copied into the remake runtime is still an implementation bug.
+已解出但沒複製進 remake runtime 的欄位，仍是實作 bug。
 
-## 5. Dynamic experiments
+## 動態實驗
 
-Prefer boundary injection over long input scripts:
+優先用邊界注入，不用長輸入腳本：
 
-- write counter `limit-1` and `limit`, then perform one action;
-- set encounter countdown to one;
-- clone a save and modify exactly one field;
-- fix RNG seed and state;
-- capture before/after bytes, screen, and log.
+- 寫入 counter 的 `limit-1` 與 `limit`，再做一個動作；
+- 把 encounter countdown 設為 1；
+- 複製存檔並只改一個欄位；
+- 固定 RNG seed 與狀態；
+- 擷取前後的 bytes、畫面與 log。
 
-Use adjacent values to distinguish off-by-one conditions. Keep original data immutable; run from a
-copy or writable overlay.
+用相鄰值區分 off-by-one。原版資料保持不變，從副本或可寫 overlay 執行。
 
-## 6. Research closure
+## 研究結案
 
-Close a topic only when the note includes:
-
-- question and prior ambiguity;
-- tool/version and input hash;
-- exact address/offset evidence;
-- behavioral interpretation;
-- remake mapping;
-- verification method;
-- remaining uncertainty.
-
-Then search the entire repository for stale claims and update the worklist’s single source of truth.
+研究筆記含下列項目才能結案：問題與先前的歧義、工具／版本與輸入雜湊、確切位址／offset 證據、行為解釋、remake 對應、驗證方法、剩餘不確定性。結案後搜尋整個 repository 的過期宣稱，更新 worklist 這個單一真相來源。

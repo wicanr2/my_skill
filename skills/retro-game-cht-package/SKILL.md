@@ -32,7 +32,7 @@ AppDir/
   AppRun .desktop .DirIcon
 ```
 - AppRun 找遊戲順序:① 參數傳的路徑 ② 內嵌 `game/`(full 開箱即玩)③ .AppImage 旁 / CWD。`--extrapath=usr/share/<proj>` 餵中文資產、`-p <game>` 餵遊戲。
-- `appimagetool --appimage-extract-and-run AppDir out.AppImage`(工具常在 `~/zak-cht-build/appimagetool`)。
+- `appimagetool --appimage-extract-and-run AppDir out.AppImage`。
 - **驗證**:full AppImage 不傳任何路徑直接跑,應偵測內嵌遊戲 + 顯示中文(實測過 30MB slim / 155MB full)。
 
 ## Windows:docker mingw-w64 cross-compile(關鍵踩雷全在這)

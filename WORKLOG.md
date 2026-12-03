@@ -68,3 +68,17 @@
 - README 移除三個 skill 的表格列、「github-weekly-radar 一句話」、「報告產物」與結構樹的對應項目。
 - 刪除 `skills/agent-browser` 與 README 的對應列。`dogfood`、`electron`、`vercel-sandbox` 直接呼叫 `agent-browser` CLI，不依賴這個 skill。
 - `rules/92-technical-report-structure.md`：引用的常駐規則檔名由 `10-lcy-core` 改成 `user-rules`，上游已把三份常駐規則合併成一檔。
+
+## 2026-12-03：與上游濃縮版同步，移除不用的技能
+
+上游 `~/.claude` 與 `~/.codex` 當天完成濃縮，本庫依同一版本更新。內容先去識別化，再逐檔審閱。
+
+- 移除技能：`dogfood`、`vercel-sandbox`、`prompt-master`、`electron`。
+- 移除知識：`ascii-matrix-scene`、`panzer-general-wine`、`zak-fmtowns-zhtw`、`qb64pe-game-linux-port`、`knowledge-base/style/`、`workflows/osxcross-macos-cross-build.md`（與 skill 重複）、`ida-headless-dos-re`（與 `retro/ida-pro-9.4.md` 重複，只保留 Dockerfile 併入後者）。
+- 規則合併：`41`、`60` 併入 `40`，`70` 併入 `50`，`91` 併入 `90`，`87` 改用 `re-methodology/retro-remake-release-versioning.md`。
+- 新增：技能 `humanizer-zh-tw`、規則 `67`、`cjk-package-encoding`、`borland-win16-rtl-helpers`、`compiler-runtime-helper-fingerprints`、三份 Mega Drive 文件、`pce-graphics-vram-re`、`dragon-wars-bardstale-opcode-re`、`chrome-headless.sh`，以及 `re-methodology/` 的 remake 契約與 runtime 辨識文件。
+- 搬移：挑來源版本與 spec 閘門兩份移到 `retro/`，`re-resolution-backlinks` 移到 `re-methodology/`，主技能的三份 reference 改放 `re-methodology/`。
+- 保留本庫獨有內容：`rise-of-the-dragon-cht` 的重打包順序與 Big5／Shift-JIS 並存兩節，上游沒有。
+- 不公開：客戶專屬技能與 domain 文件、Claude 官方同步技能、IDA 官方工具技能、含完整函式 bytes 的 Turbo Pascal registry。
+- 私有規則檔、私有筆記與記憶的引用改成可獨立閱讀的文字。
+- README 改成索引，不再逐項列觸發語句。

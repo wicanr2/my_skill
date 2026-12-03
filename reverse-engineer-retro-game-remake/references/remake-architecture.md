@@ -1,12 +1,10 @@
-# Remake architecture and reusable boundaries
+# Remake 架構與可重用邊界
 
-## Clean rewrite boundary
+## clean rewrite 邊界
 
-Use the original binary only to establish behavior and formats. Express the remake with domain
-types, small rules, injected RNG, explicit state transitions, and parsers that retain raw bytes when
-semantics are incomplete.
+原版 binary 只用來建立行為與格式。remake 用 domain types、小規則、注入的 RNG、明確的狀態轉移，以及語意不完整時保留 raw bytes 的 parser。
 
-Recommended dependency direction:
+依賴方向：
 
 ```text
 cmd/product
@@ -16,27 +14,25 @@ cmd/product
         ↓
   engine/runtime  engine/render  engine/grid  engine/storage  engine/random
         ↓
-  formats/legacy (only formats proven across products)
+  formats/legacy (只放跨產品證實的格式)
 ```
 
-Do not initially extract combat, spells, towns, plot flags, product save layouts, or tile meanings.
-They are commonly game-specific even when their names sound generic.
+不在一開始就抽出戰鬥、法術、城鎮、劇情旗標、產品存檔配置與 tile 語意。即使名稱聽起來通用，它們通常屬於特定遊戲。
 
-## Asset pipeline
+## 資產管線
 
-For every format:
+每種格式：
 
-1. document header, dimensions, stride, planes, palette, bit order, and frame indexing;
-2. write a decoder returning standard pixel data;
-3. assert byte length and frame count;
-4. dump an atlas and inspect recognizable frames;
-5. compare an original screenshot;
-6. keep original files outside version control.
+1. 記錄 header、尺寸、stride、planes、palette、bit order 與 frame indexing；
+2. decoder 回傳標準 pixel data；
+3. 斷言 byte length 與 frame count；
+4. dump atlas 並檢視可辨識的 frame；
+5. 與原版截圖比對；
+6. 原版檔案放在版本控制之外。
 
-Arithmetic success is not visual validation. Wrong dimensions and plane orders often divide the
-file perfectly.
+算術上成功不等於視覺驗證，錯誤的尺寸與 plane 順序常剛好整除檔案大小。
 
-Represent presentation themes separately from source decode modes:
+呈現主題與來源 decode mode 分開表示：
 
 ```text
 ThemeOriginalEGA → EGA decoder + original atlas
@@ -44,30 +40,24 @@ ThemeOriginalCGA → CGA decoder + original atlas
 ThemeModern      → validated replacement atlas
 ```
 
-Preload complete theme groups and switch pointers atomically. A modern theme must preserve index,
-anchor, direction, collision semantics, and secret information.
+預載完整的主題群組，原子切換 pointer。現代主題保留 index、anchor、方向、碰撞語意與秘密資訊。
 
-## Localization and fonts
+## 在地化與字型
 
-- Store translations as overlays keyed by stable source identity.
-- Verify source text drift, coverage, orphan keys, encoding, and fallback behavior.
-- Use a bitmap font designed for the target size. Do not downscale a large CJK font and assume
-  legibility.
-- Keep line breaking, punctuation prohibition, and cell widths deterministic.
-- Separate redistributable engine code from user-supplied proprietary fonts and game data.
+- 翻譯存成以穩定來源識別為 key 的 overlay。驗證來源文字漂移、覆蓋率、孤立 key、編碼與 fallback。
+- 用為目標尺寸設計的點陣字型，不縮小大型 CJK 字型就假設可讀。
+- 斷行、標點禁則與 cell 寬度要決定性。
+- 可散布的 engine 程式碼與使用者自備的專有字型、遊戲資料分開。
 
-## Engine extraction decision
+## engine 抽出決策
 
-First make code “extractable” inside the monorepo. Publish a generic module only after a second
-legally held game passes:
+先讓程式碼在 monorepo 內「可抽出」。第二款合法持有的遊戲通過下列項目後，才發布通用模組：
 
-- executable/toolchain comparison;
-- graphics and palette visual oracle;
-- map and coordinate schema comparison;
-- record stride and consumer comparison;
-- save round-trip comparison;
-- minimal second adapter without product-name branches.
+- executable／toolchain 比對；
+- 圖形與 palette 的視覺 oracle；
+- 地圖與座標 schema 比對；
+- record stride 與 consumer 比對；
+- 存檔 round-trip 比對；
+- 沒有產品名稱分支的最小第二個 adapter。
 
-Shared company, sequel status, extensions, or visual resemblance are candidates for investigation,
-not proof of a common engine.
-
+相同公司、續作關係、副檔名或畫面相似只是調查候選，不證明共用 engine。

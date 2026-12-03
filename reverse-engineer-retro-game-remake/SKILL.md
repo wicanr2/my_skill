@@ -1,152 +1,68 @@
 ---
 name: reverse-engineer-retro-game-remake
-description: Reverse engineer 1980s–1990s games and build clean, cross-platform remakes with evidence-backed behavior, compiler／linker／runtime fingerprinting, decoded legacy assets, localization, deterministic tests, original-versus-remake screenshots, and player-path verification. Use for DOS/MZ or other legacy binaries, Ghidra/IDA analysis, unknown functions or data formats, original toolchain archaeology, clean-room engine rewrites, Traditional Chinese bitmap-font integration, remake parity audits, or handoff/worklist cleanup.
+description: Reverse engineer 1980s-1990s games and build clean, cross-platform remakes with evidence-backed behavior, compiler/linker/runtime fingerprinting, decoded legacy assets, localization, deterministic tests, original-versus-remake screenshots, and player-path verification. Use for DOS/MZ or other legacy binaries, Ghidra/IDA analysis, unknown functions or data formats, original toolchain archaeology, clean-room engine rewrites, Traditional Chinese bitmap-font integration, remake parity audits, or handoff/worklist cleanup.
 ---
 
-# Reverse engineer a retro game and remake it
+# 逆向復古遊戲並重製
 
-Treat the original executable as a behavioral oracle. Reimplement typed, maintainable rules; do
-not transliterate decompiler output or distribute copyrighted game data.
+原版 executable 是行為 oracle。重新實作型別化、可維護的規則，不照抄反編譯輸出，不散布受著作權保護的遊戲資料。
 
-For an end-to-end project lifecycle—completion states, evidence contracts, toolchain triage,
-spec gates, vertical slices, movement／event state, same-state comparison, localization,
-audio-visual verification, statistical completion, licensing, packaging, promo media, and stopping
-conditions—read
-[`retro-remake-end-to-end-playbook.md`](../knowledge-base/re-methodology/retro-remake-end-to-end-playbook.md).
-Treat any named game's thresholds, addresses, constants, and license choice as examples, not
-universal rules.
-For my own remakes the license is settled: copy `assets/project-template/LICENSE` (non-commercial
-free, showcase and streaming expressly allowed, contribution grant-back, commercial by agreement)
-and fill its `@…@` placeholders; the rationale per clause is in
-`knowledge-base/retro/rrsal-1.0.md`.
+先讀 `knowledge-base/re-methodology/retro-remake-contract.md`，條文約束所有 remake 任務。完整生命週期（完成狀態、證據契約、垂直切片、對拍、在地化、抽樣完成、授權、封包、推廣片）讀 `knowledge-base/re-methodology/retro-remake-end-to-end-playbook.md`。其中具名遊戲的門檻、位址、常數與授權選擇只是例子。
 
-When several platform versions of the same game exist, pick the rule／data source by whether its
-game logic can be read statically (p-code／bytecode versus native code), keep the others as
-cross-check oracles, and pin every rule to a byte signature; read
-[`retro-remake-source-selection-and-byte-signatures.md`](../knowledge-base/re-methodology/retro-remake-source-selection-and-byte-signatures.md)
-before choosing a source version or building the evidence JSON layer.
+自己的 remake 授權已定案（2026-09-03）：複製 `assets/project-template/LICENSE`，填 `@…@` 占位符，並讀 `knowledge-base/retro/rrsal-1.0.md`。
 
-## Start from evidence
+## 從證據開始
 
-1. Inventory executables, data, platform variants, manuals, saves, screenshots, tools, and hashes.
-2. Establish a writable research workspace. Mount or treat pristine originals as read-only.
-3. Create the five ledgers from `assets/project-template/`:
-   `WORKLOG.md`, `RESEARCH-LOG.md`, `REMAKE-PLAN.md`, `VERIFICATION-MATRIX.md`, and `HANDOFF.md`.
-   Keep chronological work history in `WORKLOG.md`; never accumulate it in `README.md`.
-4. Classify every claim as `proven`, `strong inference`, `hypothesis`, or `unknown`.
-5. Attach an address, byte range, data diff, original screenshot, or reproducible experiment to
-   every `proven` claim.
+1. 盤點 executable、資料、平台版本、手冊、存檔、截圖、工具與雜湊。
+2. 可寫研究工作區命名 `workplace/`，位於專案根目錄，原版輸入唯讀。先 `ls` 專案根目錄，已有等價目錄就沿用，不新增同義名稱。
+3. 台帳取自 `assets/project-template/`，只建專案尚未有等價檔名的。`REMAKE-PLAN.md` 與 `WORKLIST.md`、`HANDOFF.md` 與 `CONTEXT.md` 是同一職責，不建兩個。對照表以 `knowledge-base/re-methodology/project-document-responsibilities.md` 為準。時間序歷程放 `WORKLOG.md`，不累積在 `README.md`。交接檔短到每個 session 開頭可重讀，深入研究用連結。
+4. 每項斷言分為 `proven`、`strong inference`、`hypothesis`、`unknown`。`proven` 附位址、byte range、資料 diff、原版截圖或可重現實驗。
 
-Read [references/evidence-and-re.md](references/evidence-and-re.md) when analyzing binaries,
-jump tables, offsets, unknown fields, or conflicting notes.
+分析 binary、jump table、offset、未知欄位或互相衝突的筆記時，讀 [references/evidence-and-re.md](references/evidence-and-re.md)。
 
-## Fingerprint the original toolchain before product semantics
+## 先辨識工具鏈，再解產品語意
 
-Before interpreting a large unknown-function inventory, identify the compiler family, linker and
-executable format, platform runtime／DOS extender, middleware, drivers, packers, and custom asset
-tools. Separate compiler-generated prologues, libraries, thunks, error paths, and middleware
-wrappers from player-visible product code. Preserve exact versions only when version strings or
-release-specific bytes prove them; copyright years and compatible signatures establish a family or
-range, not an exact release.
+解讀大量未知函式前，先辨識 compiler、linker、executable 格式、runtime／DOS extender、middleware、driver、packer 與自製工具。多個不相關函式共用 callee／prologue、調查原版如何建置、或拿未知函式數當 remake 工作量之前，讀 [references/toolchain-and-runtime-fingerprints.md](references/toolchain-and-runtime-fingerprints.md)。
 
-Read [references/toolchain-and-runtime-fingerprints.md](references/toolchain-and-runtime-fingerprints.md)
-when many unrelated functions share a callee／prologue, when investigating how an original game was
-built, or before using unknown-function counts as remake work.
+直接證據判定為 Borland Turbo C++ 16-bit DOS 後，讀 `knowledge-base/re-methodology/borland-turbo-cpp-16-runtime-patterns.md`。其中的 pattern 只是候選，不跨 binary 借名，也不證明精確 compiler 版本。
 
-Read [references/borland-turbo-cpp-16-runtime-patterns.md](references/borland-turbo-cpp-16-runtime-patterns.md)
-after direct binary evidence identifies Borland Turbo C++ 16-bit DOS, especially when classifying
-32-bit arithmetic, huge-pointer, or near-to-far bridge helpers. Treat the patterns as candidates,
-not cross-binary names or proof of an exact compiler version.
+## 規格閘門與平台規格
 
-## Gate implementation through a spec
+- 改變行為、格式、玩家路徑或忠實度的功能，依 contract「逆向範圍」的規格閘門進入實作。實作 executable、未知資料、截圖、存檔或原版試玩衍生的行為前，讀 `knowledge-base/retro/retro-remake-spec-gated-workflow.md`。
+- 標準 DOS 硬體或 Win16／Windows API 語意，先讀 `knowledge-base/re-methodology/retro-platform-spec-first.md`。專案 RE 只記遊戲選的值、callsite、資料流與非標準用法，不把平台事實列為里程碑或完成 gate。
 
-Never send RE conclusions directly into production code. Use this state machine:
+## 垂直切片
 
-```text
-RE evidence → DRAFT spec → evidence review → READY spec
-            → implementation → same-state verification → CONFORMED spec
-```
+依序：
 
-Only a `READY` spec may authorize behavior, format, player-path, or fidelity changes. Disposable
-probes may support a `DRAFT`, but cannot become production paths. If implementation exposes an
-unknown, return to RE and revise the spec; do not silently guess in code or tests.
+1. 解一個真實 asset 或 record 並渲染／dump。
+2. 端到端實作一條規則：來源 bytes → typed parser → rule → UI → save round-trip。
+3. 在相同狀態、座標、seed 與主題下對照原版。
+4. 之後才推廣到整個子系統或批次轉換其餘內容。
 
-Read [references/spec-gated-workflow.md](references/spec-gated-workflow.md) before implementing
-behavior derived from an executable, unknown data, screenshots, saves, or original playtests.
+分層、在地化、主題處理與 engine 抽出條件讀 [references/remake-architecture.md](references/remake-architecture.md)。
 
-## Separate platform contracts from game RE
+## 驗證
 
-Before tracing standard DOS hardware timing or a documented platform API, read
-[`retro-hardware-spec-first`](../knowledge-base/retro-cht/retro-hardware-spec-first/SKILL.md).
-Use public specifications for PIT／DAC／DMA、BIOS and operating-system contracts. Record only the
-game's chosen values, call sites, data flow, completion gate, and nonstandard behavior. Once the
-remaining difference is BIOS、DOS TSR or device wall-clock detail, implement a reproducible
-hardware-spec approximation and stop that RE branch unless the user explicitly requests hardware
-archaeology.
+對拍的 oracle 權威順序（dosgolem 與 DOSBox）依 contract。宣稱完成、抽樣、寫 README 對照或交接前，讀 [references/verification-and-handoff.md](references/verification-and-handoff.md)。新寫或大幅改寫 remake README、完成摘要、截圖對照或 release 頁前，讀 `knowledge-base/re-methodology/retro-remake-readme-standard.md`。
 
-## Build vertical slices
+## 在地化 UI 版面閘門
 
-Work in this order:
+舊畫面接上翻譯、CJK 或其他動態文字時，文字版面是獨立的正確性閘門：
 
-1. Decode one real asset or record and render/dump it.
-2. Implement one rule end-to-end: source bytes → typed parser → rule → UI → save round-trip.
-3. Compare against the original at the same state, coordinate, seed, and theme.
-4. Only then generalize the subsystem or batch-convert remaining content.
+1. 每個欄位有明確的邏輯 text-safe rectangle，由可見 panel 或可點擊矩形推導。panel／hit rectangle 與文字 inset 分開，置中文字由同一個整數像素中心計算。
+2. 用實際 runtime 字型與渲染尺寸量測。每個欄位決定性地指定溢出策略：單行截斷、固定行數換行加最後省略號、明確設計的較小樣式，或文件化的次級 panel。painter clipping 不算策略。
+3. 兩個軸都要有界。只有 `maxWidth` 擋不住換行或高字形進入下一列、slider、control deck 或按鈕，須指定高度、行數、行距與 padding。
+4. overlay、post-draw 程式碼、動態狀態文字與按鈕標籤重用同一個有界 helper。晚期直接畫字會繞過原本正確的限制。
+5. 回歸檢查含 containment、共用中心、padding，以及最長的實際 CJK 與英文值。再以原生邏輯尺寸與 production scale 擷取正常玩家路徑，幾何測試不證明字形墨跡留在圖內。
+6. 目前截圖與已勾選的 worklist 宣稱矛盾時，先修程式與現行宣稱。舊 gallery 或綠色單元測試不算視覺證明。
 
-Keep layers one-way:
+## 常犯的錯誤結論
 
-```text
-platform/UI → game adapter/rules → parsed data
-            → reusable runtime/render/grid/storage/RNG
-```
+- 主題切換整組原子交換已驗證的資產，不顯示半載入的 atlas。
+- 保留來源格式與主題身分。不稱 CGA 是較差的 EGA 設定，不稱現代重繪是原版還原。
+- 反編譯 C 可能在 16-bit jump table 周圍虛構控制流，見 `references/evidence-and-re.md`。
 
-Do not call product-specific rules a generic engine until a second real game consumes the same
-API without product-name branches.
+## 打包與發行配置
 
-Read [references/remake-architecture.md](references/remake-architecture.md) for package boundaries,
-localization, theme handling, and engine-extraction gates.
-
-## Validate with independent oracles
-
-Require all applicable checks:
-
-- parser invariants: record count, stride, bounds, round-trip, and real-file anchors;
-- visual dumps: atlas/contact sheet plus human inspection;
-- deterministic rule tests with fixed RNG and save fixtures;
-- original executable experiments using adjacent boundary values;
-- normal player path without teleport, grant-item, forced-win, or other debug hooks;
-- stop a sampled player path immediately after a legitimate whole-party wipe; record the wipe as the terminal outcome, never continue issuing post-death inputs, and never silently remove the sample from parity statistics;
-- save/load from a writable overlay without modifying pristine originals;
-- original/remake screenshots labeled with state, coordinate, seed, mode, and known differences;
-- build, static analysis, translation checks, packaging smoke, and dirty-tree review.
-
-Read [references/verification-and-handoff.md](references/verification-and-handoff.md) before
-claiming completion, doing sampling, writing README comparisons, or handing work to another agent.
-Read [references/readme-standard.md](references/readme-standard.md) before creating or substantially
-rewriting a remake README, completion summary, screenshot comparison, or release landing page.
-
-For translated or dynamic UI, derive a text-safe rectangle from the visible／clickable control,
-measure the active runtime font, and define width, height, line count, padding, overflow, and shared
-center explicitly. Test the longest realistic CJK and English values, then capture the normal player
-path at native logical size and production scale. Geometry-only tests do not prove glyph containment.
-
-## Avoid recurring false conclusions
-
-- File-size divisibility proves only that a layout is possible. Render it and compare.
-- Decompiled C can silently invent control flow around 16-bit jump tables. Read instructions and
-  raw table words; use a decompiler jump override when available.
-- A field name is not evidence. Trace both its write origin and at least one consumer.
-- A passing unit test against the remake validates internal consistency, not original parity.
-- A debug-assisted completion path does not prove the game is normally playable.
-- A stale worklist can contradict already-resolved research. Audit documents against code and
-  evidence before starting new reverse engineering.
-- Theme switching must exchange complete, prevalidated asset groups atomically; never show a
-  half-loaded atlas.
-- Preserve source formats and theme identities. Do not call CGA an inferior EGA setting or a
-  modern redraw an original restoration.
-
-## Use the bundled project template
-
-Copy `assets/project-template/` into a new project’s documentation area and fill every bracketed
-field. Keep the handoff short enough to reread at the start of each session; link deep research
-instead of duplicating it.
+交付目錄名稱、職責，以及本機完整版與可公開包的權利界線只定義在 `knowledge-base/re-methodology/retro-remake-dist-all-output.md`。版號格式在 `knowledge-base/re-methodology/retro-remake-release-versioning.md`。建立任何交付目錄前先讀，不憑記憶或既有專案的舊目錄樹推斷版面。

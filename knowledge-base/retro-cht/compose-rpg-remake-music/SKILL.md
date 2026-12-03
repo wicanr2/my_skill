@@ -5,13 +5,11 @@ description: Design distinctive, evidence-grounded music briefs and generation p
 
 # Compose RPG remake music
 
-Build music from the game’s identity and player state, not from genre adjectives alone. Never
-present new remake music as an unreleased original soundtrack.
+Build music from the game's identity and player state, not from genre adjectives. Never present new remake music as an unreleased original soundtrack.
 
 ## Start with evidence
 
-Before drafting a prompt, inspect the project’s audio research, original executable/data, manuals,
-screenshots, story, gameplay states, and rights notes. Record:
+Before drafting a prompt, inspect the project's audio research, original executable/data, manuals, screenshots, story, gameplay states, and rights notes. Record:
 
 1. original year, platform, sound hardware, and whether BGM existed;
 2. three core player actions;
@@ -19,85 +17,45 @@ screenshots, story, gameplay states, and rights notes. Record:
 4. every proven original melody, interval, rhythm, or sound effect;
 5. required states: exploration, town, dungeon, danger, combat, boss, victory, defeat, trailer;
 6. output contract: linear cue, seamless loop, stinger, synchronized stems, or fixed timecode;
-7. what must be labeled as original, arrangement, or entirely new work.
+7. what must be labeled original, arrangement, or entirely new.
 
-Classify uncertain musical claims as proven, strong inference, hypothesis, or unknown. Do not
-invent an “original theme” from an unlabeled byte table.
+Classify uncertain musical claims as proven, strong inference, hypothesis, or unknown. Do not invent an "original theme" from an unlabeled byte table.
 
-## Create the project sound identity
+## Project sound identity
 
-Complete this sentence:
+Complete: `[player action]` in a world made of `[three materials/cultures]`, identified by `[3–7 note/rhythm motif]`, heard through `[era treatment]`, with victory meaning `[triumph/survival/tragedy/unresolved cost]`.
 
-> `[player action]` in a world made of `[three materials/cultures]`, identified by
-> `[3–7 note/rhythm motif]`, heard through `[era treatment]`, with victory meaning
-> `[triumph/survival/tragedy/unresolved cost]`.
-
-Choose a 3–7 note motif unique to the project. Prefer a legally usable, verified original cue;
-otherwise compose a new motif and document its notes. State how it transforms:
+Choose a 3–7 note motif unique to the project. Prefer a legally usable, verified original cue; otherwise compose a new motif and document its notes. State how it transforms:
 
 - exploration: sparse, low, elongated;
 - danger: incomplete or rhythmically compressed;
 - combat: pulse or ostinato fragment;
-- boss: inverted, reharmonized, or transferred to antagonist timbre;
-- victory/ending: resolved, interrupted, or deliberately left open.
+- boss: inverted, reharmonized, or moved to antagonist timbre;
+- victory/ending: resolved, interrupted, or deliberately open.
 
-Do not name living composers or request imitation of a specific franchise soundtrack. Describe
-the musical mechanics instead.
+Do not name living composers or request imitation of a franchise soundtrack. Describe the musical mechanics.
 
-## Write prompts in seven layers
+## Prompt layers
 
-Always specify:
+Always specify: (1) purpose and exact length; (2) world and historical identity; (3) gameplay state and emotional arc; (4) explicit motif behavior; (5) instrumentation with each section's role and entry point; (6) form, loop boundary, stems, transitions, mix deliverables; (7) exclusions, authenticity label, rights requirements.
 
-1. purpose and exact length;
-2. world and historical identity;
-3. gameplay state and emotional arc;
-4. explicit motif behavior;
-5. instrumentation with each section’s role and entry point;
-6. form, loop boundary, stems, transitions, and mix deliverables;
-7. exclusions, authenticity label, and rights requirements.
+Sufficiently specific: `90-second seamless frozen-coast exploration loop; cello states B-A-B-C-G-C once every 14 seconds; basses sustain open fifths; frame drum enters only after danger rises; separate ambience/harmony/pulse stems; no choir, EDM drop, constant ostinato, or heroic major cadence`.
 
-Weak: `epic D&D orchestral soundtrack`.
+Scene templates and per-state avoid lists: [references/prompt-patterns.md](references/prompt-patterns.md).
 
-Strong: `90-second seamless frozen-coast exploration loop; cello states B-A-B-C-G-C once every
-14 seconds; basses sustain open fifths; frame drum enters only after danger rises; separate
-ambience/harmony/pulse stems; no choir, EDM drop, constant ostinato, or heroic major cadence`.
+## Interaction design
 
-Read [references/prompt-patterns.md](references/prompt-patterns.md) for scene templates and QA.
+Do not deliver only a stereo master. Prefer resequencing (exploration → danger bridge → combat) plus layered stems (ambience + harmony + pulse + threat), short stingers (discovery, danger, victory, defeat), bar-aligned transition points, and reverb-safe loop tails. Stems share identical start, duration, sample rate, and bar grid.
 
-## Design for interaction
-
-For gameplay, do not deliver only a stereo master. Prefer a hybrid of:
-
-- horizontal resequencing: exploration → danger bridge → combat;
-- vertical layering: ambience + harmony + pulse + threat;
-- short stingers: discovery, danger, victory, defeat;
-- bar-aligned transition points and reverb-safe loop tails.
-
-Require synchronized stems with identical start, duration, sample rate, and bar grid. Test every
-allowed stem combination for harmony, phase, loudness, and clipping.
-
-For a trailer, use fixed timecodes and preserve dynamic contrast. Include at least one genuine
-low-density or silent beat before the climax. Leave spectral space for dialogue and authentic
-game sound effects.
+Trailer: fixed timecodes, preserved dynamic contrast, at least one genuine low-density or silent beat before the climax, spectral space for dialogue and authentic game sound effects.
 
 ## Keep projects distinct
 
-Do not copy the previous project’s prompt or design tokens. Change at least three:
+Do not copy the previous project's prompt or design tokens. Change at least three of: sonic geography/materials; rhythmic ethic (march, breath, ritual, rowing, investigation); motif source; treatment of original hardware sound; emotional cost of victory.
 
-- sonic geography/materials;
-- rhythmic ethic: march, breath, ritual, rowing, investigation;
-- motif source;
-- treatment of original hardware sound;
-- emotional cost of victory.
+## Rights and truthfulness
 
-Run a blind identity check: without filenames, a listener should describe this game’s world, not
-only say “fantasy”.
-
-## Protect rights and truthfulness
-
-Save the platform, model version, date, full prompt, seed, generation chain, subscription tier,
-terms snapshot, source motif, human MIDI/audio edits, and intended uses. Recheck current service
-terms before public or commercial release; generation rights and download rules change.
+Save platform, model version, date, full prompt, seed, generation chain, subscription tier, terms snapshot, source motif, human MIDI/audio edits, and intended uses. Recheck current service terms before public or commercial release.
 
 Prefer, in order:
 
@@ -106,24 +64,16 @@ Prefer, in order:
 3. a verified licensed generation service/tier;
 4. a music library explicitly licensed for the intended use.
 
-Never infer that “royalty-free” means public domain, sublicensable, or suitable for source-code
-distribution.
+"Royalty-free" does not mean public domain, sublicensable, or suitable for source-code distribution.
 
 ## Validate
 
-Check:
+- Blind identity test without filenames: a listener describes this game's world, not just "fantasy".
+- Exploration, danger, and combat differ in more than loudness.
+- Three-loop fatigue; seamless waveform and reverb at loop points; transition timing.
+- Dialogue and UI audibility.
+- Arbitrary stem combinations; integrated loudness and true peak.
+- Original, arrangement, and new music labeled separately; reproducible source and rights record.
+- Trailer: waveform shows the intended build, pre-climax void, climax, and tail at their specified times.
 
-- identity blind test;
-- three-loop fatigue;
-- dialogue and UI audibility;
-- seamless waveform and reverb at loop points;
-- transition timing;
-- arbitrary stem combinations;
-- integrated loudness and true peak;
-- original/remake labeling;
-- reproducible source and rights record.
-
-For trailers, inspect the waveform to confirm the intended build, pre-climax void, climax, and
-tail exist at their specified times. Listening remains mandatory; a valid file is not musical
-approval.
-
+Listening is mandatory. A valid file is not musical approval.

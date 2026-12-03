@@ -2,9 +2,9 @@
 
 使用者 2026-09-03 定名。所有 retro remake／中文化專案共用這一份，條款有自己的版號，
 不隨專案版本走。**允許分潤**是它與一般非商業條款最大的差別（第 4 條）。
-規則本體在 `rulebook/85-retro-remake-licensing.md`；這一份是**可直接複製的全文**（繁中為準 ＋ 英文譯本）。
+規則本體在 `rules/85-retro-remake-licensing.md`；這一份是**可直接複製的全文**（繁中為準 ＋ 英文譯本）。
 實際採用中的例子：`~/cht/sangokushi/LICENSE`。
-純文字檔（不帶這段說明）：`~/my_skill/reverse-engineer-retro-game-remake/assets/project-template/LICENSE`。
+純文字檔（不帶這段說明）：`reverse-engineer-retro-game-remake/assets/project-template/LICENSE`。
 SPDX 識別字串：`LicenseRef-RRSAL-1.0`。
 
 ## 設計目標與對應條文
@@ -43,7 +43,7 @@ SPDX 識別字串：`LicenseRef-RRSAL-1.0`。
 填完 `grep -n '@' LICENSE` 只能剩 e-mail 裡的 `@`。條款本文（第 1–13 條）不改字；要改就是新版號。
 
 授權要出現在四個地方（repo `LICENSE`、README 授權段、每個發行包、AppImage `usr/share/doc/`），
-README 寫「採 RRSAL-1.0（復古重製 source-available 授權條款）」並指向 `LICENSE`，見 `rulebook/85`。
+README 寫「採 RRSAL-1.0（復古重製 source-available 授權條款）」並指向 `LICENSE`，見 `rules/85`。
 
 ## 全文
 

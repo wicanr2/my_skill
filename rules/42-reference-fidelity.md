@@ -46,7 +46,6 @@
 
 | Rule | 關係 |
 |---|---|
-| `41-first-principles` | 「憑記憶/慣例替換 reference」就是 reasoning by analogy;本檔是它在「有現成 reference」場景的特化 |
 | `82-cross-platform-port-verification` | 「能跑的變體遮住 bug,先比對構造差異」——本檔把它前移到「動手前先抄 reference 的值」 |
 | `62-static-provenance-trace` | reference 的值是靜態可讀的源頭,先靜態讀出來,別憑印象 |
 | `40-learning-loop` | 「先驗證再下結論」——reference 的實際內容就是要先驗證的事實 |

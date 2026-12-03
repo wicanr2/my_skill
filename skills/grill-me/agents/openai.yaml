@@ -1,0 +1,7 @@
+interface:
+  display_name: "共同決策訪談"
+  short_description: "逐步釐清重大取捨並保留使用者決定權"
+  default_prompt: "使用 $grill-me 釐清這個計畫的決策樹，先查證事實，再一次詢問一個真正需要我決定的問題。"
+
+policy:
+  allow_implicit_invocation: true

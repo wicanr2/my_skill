@@ -25,3 +25,10 @@ ScummVM AGOS 的 Elvira 1 曾因 `getStringPtrByID()` 無條件翻譯，使
 5. 走完真實受影響流程，不以啟動成功、畫面正常或短時間未當機代替驗收。
 
 禁止用統一個別譯文的方式迎合比較。應修 API 責任邊界，避免契約藏進翻譯內容。
+
+## 翻譯來源格式
+
+- 依語言切換的玩家可見文字，以 UTF-8 TSV 作唯一正式來源。原文也是 locale catalog，fallback 只在 catalog 之間移動，例如 `ja → en → key`。
+- 程式碼、JSON、版面組態、素材 manifest 與規則資料只引用穩定文字 key。
+- TSV 至少驗證：key 唯一、欄數、UTF-8、placeholder／控制碼相容、漏譯、孤兒 key、目標字型覆蓋。改文案不得要求重新編譯。
+- 測試可含預期字串 fixture，正式 runtime 與資料生成器不複製譯文。

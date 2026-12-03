@@ -1,29 +1,16 @@
-# Ubiquitous Language (CONTEXT.md)
+# 專案術語與模組慣例
 
-每個專案應該維護一份 domain glossary,讓 agent 與人共用同一套術語。
-源頭概念來自 Eric Evans 的 DDD,用來縮短人與 agent 的溝通、收斂用詞。
+## CONTEXT.md
 
-## Rules
+- 每個 repo 根目錄放 `CONTEXT.md`：正式術語加一行定義。格式：`Term — definition. _Avoid_: forbidden synonyms`。
+- 命名與寫文件優先用其中的詞。新概念先進 `CONTEXT.md` 再用。
+- 重大設計決策寫 `docs/adr/NNNN-decision.md`，不寫在 `CONTEXT.md`。
+- 模糊或重疊的詞列在末尾「Flagged ambiguities」。
+- 既有 repo 沒有 `CONTEXT.md` 時，第一次跨領域對話前先擬草稿請使用者確認。
 
-- Each repo should have a `CONTEXT.md` at root listing **canonical terms + 1-line definition**.
-- 寫程式 / 命名變數 / 寫文件時優先使用 CONTEXT.md 中的詞;遇到不明確或新出現的概念,**先進 CONTEXT.md 再用**。
-- 詞條格式:`Term — definition. _Avoid_: forbidden synonyms`。
-- 重大設計決策不寫在 CONTEXT.md,寫到 `docs/adr/NNNN-decision.md`。
-- 模糊或重疊的詞 → 列在 CONTEXT.md 末尾的「Flagged ambiguities」區段,等待釐清。
+## 模組
 
-## When to apply
-
-- 開新 repo 時:主動建立 CONTEXT.md 草稿。
-- 既有 repo 沒有 CONTEXT.md 時:第一次跨領域對話前,先 sketch 一份草稿問使用者確認。
-- 每次新增同義詞、簡稱、技術術語前,先檢查是否需要登錄。
-
-## Why
-
-- Reduces agent verbosity (1 term beats 20 words of paraphrasing).
-- 程式碼命名一致 → codebase 更好導航。
-- agent 用詞收斂 → thinking token 顯著下降。
-- 出現新概念時主動釐清,避免後續返工。
-
-## Reference
-
-- Eric Evans, *Domain-Driven Design* — ubiquitous language 的原始出處。
+- 依功能垂直切（`features/order/`），不依 `controllers/`、`services/`、`repositories/` 橫切。
+- adapter 只放在與外部系統的交界。
+- 不為「未來可能替換」提早抽象。只轉發參數的 class 直接拿掉。
+- 重構訊號：介面和實作差不多大；一個 feature 散在三個以上目錄；改一個行為要動五個以上檔案。
